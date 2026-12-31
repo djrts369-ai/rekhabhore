@@ -12,20 +12,24 @@ A self-contained, single-file literary website for **Rekha Bhore**, automaticall
   - extracts the first image, reading time, date, and excerpt,
   - detects Devanagari/Marathi text and switches to an appropriate serif typeface,
   - opens every post in a glass reader overlay for distraction-free reading.
+- **Share on every post**: A share control on each story card, the featured story, and the reader overlay uses the native share sheet on phones (Web Share API) and falls back to copying the link with a confirmation toast on desktops.
+- **Per-post colour identity**: Every story gets its own light pastel gradient (used behind the cover image, as an accent spine on the card, and in the featured panel), and every category tab carries a matching gradient dot.
 - **Offline-safe**: An inline snapshot of the feed is embedded in `index.html`, so the site renders immediately and never appears empty if the network is unavailable. It upgrades to the live feed as soon as it connects, refreshes every 10 minutes, and retries when back online.
-- **Apple "Liquid Glass" styling**: Frosted translucent panels with backdrop blur/saturation, animated specular sheen that follows the pointer, luminous rim highlights, and ambient aurora orbs behind the glass to refract.
-- **3D effects**: Interactive 3D hero stage (rotating glass lens, orbital rings, floating quote cards, perspective cover tile) with cursor-driven rotation, 3D tilt + depth on every post card, scroll parallax, and 3D entrance reveals. Respects `prefers-reduced-motion`.
+- **Apple "Liquid Glass" styling (light "ivory & champagne" theme)**: Frosted translucent panels with backdrop blur/saturation, animated specular sheen that follows the pointer, luminous rim highlights, and soft pastel aurora orbs behind the glass to refract.
+- **3D effects**: Interactive 3D hero stage with a floating writer character (embedded illustration, gentle bobbing + soft ground shadow), orbital rings, floating quote cards, cursor-driven stage rotation, 3D tilt + depth on every post card, scroll parallax, and 3D entrance reveals. Respects `prefers-reduced-motion`.
+- **Standalone look**: No Blogger branding, links, or sync indicators are shown anywhere — the site reads as a standalone journal while quietly syncing in the background.
 
 ## Files
 
-- `index.html` — the complete website (HTML + CSS + JS + offline feed snapshot). No build step, no dependencies.
+- `index.html` — the complete website (HTML + CSS + JS + offline feed snapshot + embedded character illustration). No build step, no dependencies.
+- `character.png` — original floating-writer illustration (source asset; an optimized copy is embedded in `index.html`).
 - `feed-raw.json` — raw Blogger feed snapshot used to generate the inline fallback.
 
 ## How to publish
 
 1. **Static hosting (recommended)**: Upload `index.html` to Netlify, Vercel, GitHub Pages, Cloudflare Pages, or any web host as `index.html`.
 2. **As a Blogger Page**: In Blogger → Pages → New Page → switch to **HTML view**, paste the contents of `index.html`, and publish. (Blogger's HTML editor occasionally reformats inline scripts; static hosting is more reliable.)
-3. **Custom domain**: Point your domain to the host, and keep `https://flow-words.blogspot.com/` as the source blog.
+3. Keep `https://flow-words.blogspot.com/` as the source blog.
 
 ## Updating the offline snapshot
 
